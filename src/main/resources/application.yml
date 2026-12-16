@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: author-history
+  mvc:
+    problemdetails:
+      enabled: true
+
+author-history:
+  jsonmock:
+    base-url: https://jsonmock.hackerrank.com
+    connect-timeout: 2s
+    read-timeout: 5s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

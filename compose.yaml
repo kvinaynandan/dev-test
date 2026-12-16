@@ -1,0 +1,17 @@
+services:
+  author-history:
+    build:
+      context: .
+      args:
+        SKIP_TESTS: "false"
+    image: author-history:0.0.1-SNAPSHOT
+    container_name: author-history
+    ports:
+      - "8080:8080"
+    environment:
+      # Any application.yml property can be overridden here (relaxed binding)
+      AUTHOR_HISTORY_JSONMOCK_BASE_URL: https://jsonmock.hackerrank.com
+      AUTHOR_HISTORY_JSONMOCK_CONNECT_TIMEOUT: 2s
+      AUTHOR_HISTORY_JSONMOCK_READ_TIMEOUT: 5s
+    mem_limit: 512m
+    restart: unless-stopped
